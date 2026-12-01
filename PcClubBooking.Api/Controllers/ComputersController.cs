@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using PcClubBooking.Application.Computers;
 
@@ -28,6 +29,7 @@ public class ComputersController : ControllerBase
         return Ok(computers);
     }
 
+    [Authorize(Roles = "Admin")]
     [HttpPost]
     public async Task<ActionResult<ComputerDto>> Create(CreateComputerRequest request, CancellationToken ct)
     {
