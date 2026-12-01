@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="PcClubBooking.Api/PcClubBooking.Api.csproj" />
+  <Project Path="PcClubBooking.Application/PcClubBooking.Application.csproj" />
+  <Project Path="PcClubBooking.Domain/PcClubBooking.Domain.csproj" />
+  <Project Path="PcClubBooking.Infrastructure/PcClubBooking.Infrastructure.csproj" />
+  <Project Path="PcClubBooking.Tests/PcClubBooking.Tests.csproj" />
+</Solution>
