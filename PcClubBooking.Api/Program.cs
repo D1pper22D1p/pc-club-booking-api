@@ -1,8 +1,11 @@
 using System.Text;
+using FluentValidation;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
+using SharpGrip.FluentValidation.AutoValidation.Mvc.Extensions;
+using PcClubBooking.Api.Middleware;
 using PcClubBooking.Application.Computers;
 using PcClubBooking.Application.Interfaces;
 using PcClubBooking.Application.Users;
@@ -59,8 +62,12 @@ builder.Services.AddScoped<IAppDbContext>(provider => provider.GetRequiredServic
 builder.Services.AddScoped<ComputerService>();
 builder.Services.AddScoped<UserService>();
 builder.Services.AddScoped<BookingService>();
+builder.Services.AddValidatorsFromAssemblyContaining<UserService>();
+builder.Services.AddFluentValidationAutoValidation();
 
 var app = builder.Build();
+
+app.UseMiddleware<ExceptionHandlingMiddleware>();
 
 //configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
