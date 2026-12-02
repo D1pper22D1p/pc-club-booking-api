@@ -6,6 +6,7 @@ using Microsoft.OpenApi;
 using PcClubBooking.Application.Computers;
 using PcClubBooking.Application.Interfaces;
 using PcClubBooking.Application.Users;
+using PcClubBooking.Application.Bookings;
 using PcClubBooking.Infrastructure.Data;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -57,6 +58,7 @@ builder.Services.AddAuthorization();
 builder.Services.AddScoped<IAppDbContext>(provider => provider.GetRequiredService<AppDbContext>());
 builder.Services.AddScoped<ComputerService>();
 builder.Services.AddScoped<UserService>();
+builder.Services.AddScoped<BookingService>();
 
 var app = builder.Build();
 
