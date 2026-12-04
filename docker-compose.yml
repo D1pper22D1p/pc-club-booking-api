@@ -8,9 +8,34 @@ services:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: supersecretpassword
     ports:
-      - "5432:5432"
+      - "5433:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d pcclub_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    
+  api:
+    build: 
+      context: .
+      dockerfile: Dockerfile
+    container_name: postgres_api
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__DefaultConnection: "Host=postgres;Port=5432;Database=pcclub_db;Username=postgres;Password=supersecretpassword"
+      Jwt__SecretKey: "SuperSecretKeyForPcClubBookingApiMustBeAtLeast32Chars!"
+      Jwt__Issuer: "PcClubBooking.Api"
+      Jwt__Audience: "PcClubBooking.Client"
+      Jwt__ExpirationMinutes: "1440"
+    ports:
+      - "8080:8080"
 
 volumes:
   pgdata:
