@@ -36,4 +36,15 @@ public class ComputersController : ControllerBase
         var created = await _computerService.CreateAsync(request, ct);
         return CreatedAtAction(nameof(GetAll), new { id = created.Id}, created);
     }
+
+    [Authorize(Roles = "Admin")]
+    [HttpPatch("{id:guid}/status")]
+    public async Task<ActionResult<ComputerDto>> UpdateStatus(
+        Guid id,
+        UpdateComputerStatusRequest request,
+        CancellationToken ct)
+    {
+        var updated = await _computerService.UpdateStatusAsync(id, request.IsActive, ct);
+        return Ok(updated);
+    }
 }

@@ -60,4 +60,15 @@ public class ComputerService
         
         return new ComputerDto(computer.Id, computer.Number, computer.Zone, computer.Specs, computer.HourlyRate, computer.IsActive);
     }
+
+    public async Task<ComputerDto> UpdateStatusAsync(Guid id, bool isActive, CancellationToken ct = default)
+    {
+        var computer = await _context.Computers.FirstOrDefaultAsync(c => c.Id == id, ct)
+            ?? throw new BusinessRuleException("Компьютер не найден.");
+        
+        computer.IsActive = isActive;
+        await _context.SaveChangesAsync(ct);
+
+        return new ComputerDto(computer.Id, computer.Number, computer.Zone, computer.Specs, computer.HourlyRate, computer.IsActive);
+    }
 }

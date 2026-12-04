@@ -11,6 +11,7 @@ using PcClubBooking.Application.Interfaces;
 using PcClubBooking.Application.Users;
 using PcClubBooking.Application.Bookings;
 using PcClubBooking.Infrastructure.Data;
+using PcClubBooking.Infrastructure.BackgroundJobs;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -64,6 +65,7 @@ builder.Services.AddScoped<UserService>();
 builder.Services.AddScoped<BookingService>();
 builder.Services.AddValidatorsFromAssemblyContaining<UserService>();
 builder.Services.AddFluentValidationAutoValidation();
+builder.Services.AddHostedService<BookingCompletionWorker>();
 
 var app = builder.Build();
 

@@ -17,3 +17,5 @@ public record CreateComputerRequest(
     string Specs,
     decimal HourlyRate
 );
+
+public record UpdateComputerStatusRequest(bool IsActive);
