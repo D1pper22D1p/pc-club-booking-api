@@ -10,6 +10,7 @@
   <ItemGroup>
     <PackageReference Include="coverlet.collector" Version="6.0.4" />
     <PackageReference Include="FluentAssertions" Version="8.11.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" Version="11.0.0" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
     <PackageReference Include="NSubstitute" Version="6.2.0" />
     <PackageReference Include="xunit" Version="2.9.3" />
@@ -23,6 +24,7 @@
   <ItemGroup>
     <ProjectReference Include="..\PcClubBooking.Application\PcClubBooking.Application.csproj" />
     <ProjectReference Include="..\PcClubBooking.Domain\PcClubBooking.Domain.csproj" />
+    <ProjectReference Include="..\PcClubBooking.Infrastructure\PcClubBooking.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>
